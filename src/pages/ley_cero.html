@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ley Cero</title>
+    <style>
+        body{
+            background-image: url('./logo1.png');
+            background-size: cover;
+            background-color: rgb(22, 20, 20);
+            text-align: center;
+            color: blanchedalmond;
+            }
+        .contenedor{
+            text-align: justify;
+            width: 80%;     
+            background-color: rgba(22, 20, 20, 0.658);
+            max-width: 600px;    
+            margin: 20px auto;     
+            margin-top: 20px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border-top: 2px solid rgb(255, 215, 0);
+            font-size: 18px;
+            }
+          .contenedor-2{
+            padding: auto;;
+            text-align: justify;
+            width: 650px;    
+            height: 280px; 
+            background-color: rgba(22, 20, 20, 0.658);        
+            margin: 35px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 5px;
+            }
+            .contenedor-3{
+            padding: auto;;
+            text-align: justify;
+            width: 650px;    
+            height: 320px; 
+            background-color: rgba(22, 20, 20, 0.658);        
+            margin: 35px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 5px;
+            }
+            .bot-2 {
+            background-color: rgba(255, 255, 255, 0.034); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 13%;
+            color: rgb(255, 255, 255);
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            margin: auto;
+            cursor: pointer;
+            height: 40px;
+            width: 85px;
+            }
+            .datos {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            width: auto;
+            }  
+            input[type=range] {
+            flex: 1;
+            appearance: none;
+            height: 2px;
+            background: #ccc;
+            outline: none;
+            cursor: pointer;
+            }
+            canvas { max-height: 250px; }
+            input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: rgb(212, 175, 55);
+            border: 2px solid rgb(255, 215, 0);
+            }
+        
+  </style>
+</head>
+<body>
+  <div>
+        <a href="./index.html"><button class="bot-2">Atras</button></a>
+    </div>
+    <div class="contenedor">
+        <h1>Ley Cero de la Termodinámica</h1>
+        <p>La ley cero de la termodinámica establece que si dos sistemas están en equilibrio térmico con un tercer sistema, entonces los dos primeros sistemas también están en equilibrio térmico entre sí.</p>
+        <p>Esta ley es fundamental para la definición de temperatura y permite la construcción de termómetros.</p>
+    </div>
+
+    <div class="contenedor-2">
+    <h1>Simulador</h1>
+    <div class="datos">
+      <label class="t1">Temperatura A </label>
+      <input type="range" id="tempA" min="0" max="200" value="80" oninput="upL0()">
+      <span class="slider-var" id="val-A">80 °C</span>
+    </div>
+
+    <div class="datos">
+      <label class="t2">Temperatura C </label>
+      <input type="range" id="tempC" min="0" max="200" value="80" oninput="upL0()">
+      <span class="slider-var" id="val-C">80 °C</span>
+    </div>
+
+    <div class="datos">
+      <label class="t3">Temperatura B </label>
+      <input type="range" id="tempB" min="0" max="200" value="80" oninput="upL0()">
+      <span class="slider-var" id="val-B">80 °C</span>
+    </div>
+
+    <div class="datos">
+      <label>Equilibrio A-C: </label>
+      <span class="slider-var" id="eq-AC">—</span>
+    </div>
+
+    <div class="datos">
+      <label>Equilibrio B-C: </label>
+      <span class="slider-var" id="eq-BC">—</span>
+    </div>
+
+    <div class="datos">
+      <label>Conclusión: </label>
+      <span id="estado">—</span>
+    </div>
+
+    <div class="contenedor-3">
+      <h3>Gráfica — Temperaturas (Ley Cero)</h3>
+      <canvas id="ley0"></canvas>
+    </div>
+  </div>
+</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script>
+        let ley0;
+
+    function Cal_ley(tA, tC, tB) {
+      const ctx = document.getElementById('ley0').getContext('2d');
+      if (ley0) ley0.destroy();
+      ley0 = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['A', 'C (Referencia)', 'B'],
+          datasets: [{
+            label: 'Temperatura (°C)',
+            data: [tA, tC, tB],
+            backgroundColor: [
+              'rgb(255, 221, 67)',
+              'rgb(255, 221, 67)',
+              'rgb(255, 221, 67)'
+            ],
+            borderColor: [
+              'rgb(255, 215, 0)',
+              'rgb(255, 215, 0)',
+              'rgb(255, 215, 0)'
+            ],
+            borderWidth: 2
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+    }
+
+    function upL0() {
+      const tA = parseInt(document.getElementById('tempA').value);
+      const tC = parseInt(document.getElementById('tempC').value);
+      const tB = parseInt(document.getElementById('tempB').value);
+
+      document.getElementById('val-A').textContent = tA + ' °C';
+      document.getElementById('val-C').textContent = tC + ' °C';
+      document.getElementById('val-B').textContent = tB + ' °C';
+
+      const eqAC = tA === tC;
+      const eqBC = tB === tC;
+
+      document.getElementById('eq-AC').textContent = eqAC ? 'Sí ✓' : 'No ✗';
+      document.getElementById('eq-BC').textContent = eqBC ? 'Sí ✓' : 'No ✗';
+
+      const est = document.getElementById('estado');
+      if (eqAC && eqBC) {
+        est.textContent = 'A y B están en equilibrio térmico (Ley Cero cumplida ✓)';
+        est.style.color = 'green';
+      } else {
+        est.textContent = 'No hay equilibrio térmico entre todos los cuerpos ✗';
+        est.style.color = 'red';
+      }
+
+      Cal_ley(tA, tC, tB);
+    }
+
+    upL0();
+    </script>
+</html>

@@ -1,0 +1,100 @@
+  @keyframes slideIn {
+        from { opacity: 0; transform: translateX(60px); }
+        to   { opacity: 1; transform: translateX(0); }
+    }
+
+    body{
+        background-image: url('./logo1.png');
+        background-size: cover;
+        background-color: rgb(22, 20, 20);
+        text-align: center;
+        color: blanchedalmond;
+        }
+    .contenedor-1{
+        text-align: justify;
+        width: 80%;     
+        background-color: rgba(22, 20, 20, 0.658);
+        max-width: 600px;    
+        margin: 20px auto;     
+        margin-top: 20px auto;        
+        padding: 0px;            
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+        border-top: 2px solid rgb(255, 215, 0);
+        font-size: 24px;
+        }
+    .contenedor-2{
+        padding: auto;
+        text-align: center;
+        width: 500px;    
+        height: 270px; 
+        background-color: rgba(22, 20, 20, 0.658);        
+        margin: 20px auto;        
+        padding: 0px;            
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+        border: 2px solid rgb(255, 215, 0);
+        border-radius: 15px;
+        display: none;
+        animation: slideIn 0.6s ease-out;
+        }
+
+    .contenedor-2.active{
+        display: block;
+    }
+    .nav {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    .dots{
+        display: flex;
+        gap: 9px;
+        align-items: center;
+    }
+
+    .dot {
+        height: 9px;
+        border-radius: 999px;
+        background: rgb(212, 175, 55);
+        cursor: pointer;
+        transition: background 0.25s, width 0.25s;
+        width: 9px;
+    }
+    .dot.active {
+        background: rgb(255, 215, 0);
+        width: 26px;
+        box-shadow: 0
+    }
+
+    .bot-1{
+        background-color: rgba(255, 255, 255, 0.034); 
+        border: 2px solid rgb(255, 215, 0);
+        border-radius: 50%;
+        color: rgb(255, 215, 0);
+        padding: 10px 20px;
+        text-align: center;
+        text-decoration: none;
+        font-size: 16px;
+        margin: 20px auto;
+        cursor: pointer;
+        height: 50px;
+        width: 50px;
+    }
+    .bot-1:hover{
+        transform: scale(1.1);
+        transition-duration: 0.3s;
+
+    }
+    .bot-2{
+        background-color: rgba(255, 255, 255, 0.034); 
+        border: 2px solid rgb(255, 215, 0); 
+        border-radius: 13%;
+        color: rgb(255, 255, 255);
+        text-align: center;
+        text-decoration: none;
+        font-size: 16px;
+        margin: auto;
+        cursor: pointer;
+        height: 40px;
+        width: 85px;
+    }

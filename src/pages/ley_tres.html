@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tercera Ley</title>   
+    <style>
+        body{
+            background-image: url('./logo1.png');
+            background-size: cover;
+            background-color: rgb(22, 20, 20);
+            text-align: center;
+            color: blanchedalmond;
+            }
+        .contenedor{
+            text-align: justify;
+            width: 80%;     
+            background-color: rgba(22, 20, 20, 0.658);
+            max-width: 600px;    
+            margin: 20px auto;     
+            margin-top: 20px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border-top: 2px solid rgb(255, 215, 0);
+            font-size: 18px;
+            }
+        .contenedor-2{
+            padding: auto;;
+            text-align: justify;
+            width: 650px;    
+            height: 150px; 
+            background-color: rgba(22, 20, 20, 0.658);        
+            margin: 35px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 5px;
+            }
+        .contenedor-3{
+            padding: auto;;
+            text-align: justify;
+            width: 650px;    
+            height: 320px; 
+            background-color: rgba(22, 20, 20, 0.658);        
+            margin: 35px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 5px;
+            }
+        .bot-2 {
+            background-color: rgba(255, 255, 255, 0.034); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 13%;
+            color: rgb(255, 255, 255);
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            margin: auto;
+            cursor: pointer;
+            height: 40px;
+            width: 85px;
+            }
+        .datos {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            width: auto;
+            }  
+        input[type=range] {
+            flex: 1;
+            appearance: none;
+            height: 2px;
+            background: #ccc;
+            outline: none;
+            cursor: pointer;
+            }
+        canvas { max-height: 250px; }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: rgb(212, 175, 55);
+            border: 2px solid rgb(255, 215, 0);
+            }
+        
+    </style>
+</head>
+<body>
+    <div>
+        <a href="./index.html"><button class="bot-2">Atras</button></a>
+    </div>
+    <div class="contenedor">
+        <h1>Tercera Ley de la Termodinámica</h1>
+        <p>La tercera ley de la termodinámica establece que a medida que la temperatura de un sistema se acerca al cero absoluto (0 Kelvin), la entropía del sistema tiende a un valor constante mínimo. En otras palabras, es imposible alcanzar el cero absoluto mediante un número finito de procesos físicos.</p>
+        <p>Esta ley implica que a temperaturas extremadamente bajas, los sistemas alcanzan un estado de orden máximo y mínima energía, lo que tiene importantes implicaciones en la física de bajas temperaturas y en la comprensión de fenómenos como la superconductividad y la superfluidez.</p>
+    </div>
+        <div class="contenedor-2">
+    <h1> Simulador</h1>
+    
+    <div class="datos">
+    <label class="T"> Temperatura </label>
+        <input type="range" id="temp" min="1" max="500" value="200" oninput="upL3()">
+    <span class="slider-var" id="temp-v">200 k</span>    
+    </div>
+    <div class="datos">
+        <label class="S">Entropia relativa S </label>
+        <span class="slider-var" id="entropia"></span>
+    </div>
+    <div class="contenedor-3">
+        <h3> Gráfica — Entropía vs Temperatura (aprox.)</h3>
+        <canvas id="ley3"></canvas>
+    </div>
+</body>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script>
+
+    let ley3;
+    function Cal_ley3() {
+      const temps = [];
+      const entropy = [];
+       
+       const t_max = parseInt(document.getElementById('temp').value); 
+    
+      for (let t = 1; t <= t_max; t += 10) {
+        temps.push(t + ' K');
+        entropy.push(+(Math.log(t + 1) * 2).toFixed(3));
+      }
+      const ctx = document.getElementById('ley3').getContext('2d');
+      if (ley3) ley3.destroy();
+      ley3 = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: temps,
+          datasets: [{
+            label: 'S relativa',
+            data: entropy,
+            borderColor: ' rgb(255, 215, 0)',
+            backgroundColor: '#9eb89e10',
+            borderWidth: 1.5,
+            pointRadius: 0,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+    
+    function upL3() {
+      const t = parseInt(document.getElementById('temp').value);
+      const s = +(Math.log(t + 1) * 2).toFixed(3);
+      document.getElementById('temp-v').textContent = t + ' K';
+      document.getElementById('entropia').textContent = s + ' (u.a.)';
+      Cal_ley3();
+    }
+    upL3();
+    </script>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulas</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+         body{
+        background-image: url('./logo1.png');
+        background-size: cover;
+        background-color: rgb(22, 20, 20);
+        text-align: center;
+        color: blanchedalmond;
+        }
+       .contenedor-1{
+        text-align: justify;
+        width: 1000px;     
+        background-color: rgba(22, 20, 20, 0.658);
+        max-width: 1000px;    
+        margin: 20px auto;     
+        margin-top: 20px auto;        
+        padding: 0px;            
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+        border-top: 2px solid rgb(255, 215, 0);
+        font-size: 18px;
+       }
+        .bot-2 {
+        background-color: rgba(255, 255, 255, 0.034); 
+        border: 2px solid rgb(255, 215, 0);
+        border-radius: 13%;
+        color: rgb(255, 255, 255);
+        text-align: center;
+        text-decoration: none;
+        font-size: 16px;
+        margin: auto;
+        cursor: pointer;
+        height: 40px;
+        width: 85px;
+        }
+    </style>
+</head>
+</head>
+<body>
+    <a href="./index.html"><button class="bot-2">Atras</button></a>
+    <div class="contenedor-1">
+       
+    <h1>Fórmulas de las Leyes de la Termodinámica</h1>
+
+    <h2>1. Ley Cero de la Termodinámica (Equilibrio Térmico)</h2>
+    <p>Establece que si dos sistemas están en equilibrio térmico con un tercero, están en equilibrio entre sí:</p>
+        \[ T_A = T_C \quad \text{y} \quad T_B = T_C \implies T_A = T_B \]
+    <ul>
+        <li><strong>\(T_A, T_B, T_C\):</strong> Temperaturas absolutas de los sistemas A, B y C.</li>
+    </ul>
+    <h2>2. Primera Ley de la Termodinámica (Conservación de la Energía)</h2>
+    <p>La variación de la energía interna es igual al calor neto intercambiado más el trabajo realizado:</p>
+    
+    <p><strong>Criterio IUPAC:</strong></p>
+        \[ \Delta U = Q + W \]
+    <p><strong>Criterio Tradicional (Ingeniería):</strong></p>
+        \[ \Delta U = Q - W \]
+    <ul>
+        <li><strong>\(\Delta U\):</strong> Cambio en la energía interna del sistema.</li>
+        <li><strong>\(Q\):</strong> Calor absorbido o cedido.</li>
+        <li><strong>\(W\):</strong> Trabajo realizado sobre o por el sistema.</li>
+    </ul>
+    <h2>3. Segunda Ley de la Termodinámica (Entropía)</h2>
+    <p>Define la irreversibilidad de los procesos físicos y el aumento de la entropía en el universo:</p>
+        \[ \Delta S_{\text{universo}} = \Delta S_{\text{sistema}} + \Delta S_{\text{alrededores}} > 0 \]
+    <p><strong>Definición macroscópica de entropía reversible:</strong></p>
+        \[ dS = \frac{\delta Q_{\text{rev}}}{T} \]
+    <p><strong>Eficiencia máxima de una máquina térmica (Ciclo de Carnot):</strong></p>
+        \[ \eta = 1 - \frac{T_C}{T_H} \]
+    <ul>
+        <li><strong>\(\Delta S\):</strong> Cambio de entropía (\(\text{J/K}\)).</li>
+        <li><strong>\(\eta\):</strong> Eficiencia térmica de la máquina.</li>
+        <li><strong>\(T_C\):</strong> Temperatura del foco frío (\(\text{K}\)).</li>
+        <li><strong>\(T_H\):</strong> Temperatura del foco caliente (\(\text{K}\)).</li>
+    </ul>
+
+    <h2>4. Tercera Ley de la Termodinámica (Cero Absoluto)</h2>
+    <p>A medida que la temperatura de un sistema se aproxima al cero absoluto, la entropía de un cristal perfecto tiende a cero:</p>
+        \[ \lim_{T \to 0} S = 0 \]
+    <ul>
+        <li><strong>\(S\):</strong> Entropía del sistema.</li>
+        <li><strong>\(T\):</strong> Temperatura absoluta en Kelvin.</li>
+    </ul>
+</body>
+</html>

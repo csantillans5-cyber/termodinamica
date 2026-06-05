@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segunda Ley</title>
+    <style>
+        body{
+            background-image: url('./logo1.png');
+            background-size: cover;
+            background-color: rgb(22, 20, 20);
+            text-align: center;
+            color: blanchedalmond;
+            }
+        .contenedor{
+            text-align: justify;
+            width: 80%;     
+            background-color: rgba(22, 20, 20, 0.658);
+            max-width: 600px;    
+            margin: 20px auto;     
+            margin-top: 20px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border-top: 2px solid rgb(255, 215, 0);
+            font-size: 18px;
+            }
+          .contenedor-2{
+            padding: auto;;
+            text-align: justify;
+            width: 650px;    
+            height: 180px; 
+            background-color: rgba(22, 20, 20, 0.658);        
+            margin: 35px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 5px;
+            }
+
+            .contenedor-3{
+            padding: auto;;
+            text-align: justify;
+            width: 650px;    
+            height: 320px; 
+            background-color: rgba(22, 20, 20, 0.658);        
+            margin: 35px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 5px;
+            }
+
+            .bot-2 {
+            background-color: rgba(255, 255, 255, 0.034); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 13%;
+            color: rgb(255, 255, 255);
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            margin: auto;
+            cursor: pointer;
+            height: 40px;
+            width: 85px;
+            }
+            .datos {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            width: auto;
+            }  
+            input[type=range] {
+            flex: 1;
+            appearance: none;
+            height: 2px;
+            background: #ccc;
+            outline: none;
+            cursor: pointer;
+            }
+            canvas { max-height: 250px; }
+
+            input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: rgb(255, 215, 0);
+            border: 2px solid  rgb(212, 175, 55);
+            }
+    </style>
+    </head>
+<body>
+ <div>
+        <a href="./index.html"><button class="bot-2">Atras</button></a>
+    </div>
+    <div class="contenedor">
+        <h1>Segunda Ley de la Termodinámica</h1>
+        <p>La variación de energía interna de un sistema es igual al calor 
+        absorbido menos el trabajo realizado por el sistema. La energía total 
+        del universo permanece constante.</p>
+        <p>Matemáticamente, la segunda ley de la termodinámica se expresa como:</p>
+        <p><strong>ΔS = Q / T</strong></p>
+        <p>donde:</p>
+        <ul>
+            <li><strong>ΔS</strong> es el cambio en la entropía del sistema.</li>
+            <li><strong>Q</strong> es el calor transferido (positivo si se agrega calor, negativo si se pierde calor).</li>
+            <li><strong>T</strong> es el temperatura absoluta del sistema.</li>
+        </ul>
+    </div>
+    <div class="contenedor-2">
+    <h1 text-aling = left> Simulador</h1>
+    
+    <div class="datos">
+    <label class="T">Temperatura <strong>T</strong></label>
+        <input type="range" id="temperatura" min="100" max="1000" value="300" oninput="upL2()">
+    <span class="slider-var" id="temp-v">300 K</span>
+    </div>
+    <div class="datos">
+    <label class="C" > Calor <strong>Q</strong></label>
+        <input type="range" id="calor" min="-0" max="500" value="200" oninput="upL2()">
+    <span class="slider-var" id="cal-v">200 J</span>    
+    </div>
+    <div class="datos">
+        <label class="U">Entropía <strong>ΔS</strong></label>
+        <span class="slider-var" id="entropia">3.33 J/K</span>
+    </div>
+
+    <div class="contenedor-3">
+    <h3>Gráfica — Entropía vs Temperatura</h3>
+        <canvas id="ley2"></canvas>
+    </div>
+</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script>
+        let ley2;
+    function Cal_ley2(q, tFixed) {
+      const temps = [];
+      const ds = [];
+      for (let t = 100; t <= 1000; t += 50) {
+        temps.push(t + ' K');
+        ds.push(+(q / t).toFixed(3));
+      }
+      const ctx = document.getElementById('ley2').getContext('2d');
+      if (ley2) ley2.destroy();
+      ley2 = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: temps,
+          datasets: [{
+            label: 'ΔS mínimo (J/K)',
+            data: ds,
+            borderColor: 'rgb(255, 215, 0)',
+            backgroundColor: 'rgb(255, 215, 0, 0.1)',
+            borderWidth: 1.5,
+            pointRadius: 2,
+            tension: 0.3
+          }]
+        },
+        options: {responsive: true, plugins: { legend: { display: false } } }
+      });
+    }
+    function upL2() {
+      const t = parseInt(document.getElementById('temperatura').value);
+      const q = parseInt(document.getElementById('calor').value);
+      const ds = (q / t).toFixed(4);
+      document.getElementById('temp-v').textContent = t + ' K';
+      document.getElementById('cal-v').textContent = q + ' J';
+      document.getElementById('entropia').textContent = ds + ' J/K';
+      Cal_ley2(q, t);
+    }
+    </script>
+</html>

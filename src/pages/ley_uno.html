@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primera Ley</title>
+    <style>
+        body{
+            background-image: url('./logo1.png');
+            background-size: cover;
+            background-color: rgb(22, 20, 20);
+            text-align: center;
+            color: blanchedalmond;
+            }
+        .contenedor{
+            text-align: justify;
+            width: 80%;     
+            background-color: rgba(22, 20, 20, 0.658);
+            max-width: 600px;    
+            margin: 20px auto;     
+            margin-top: 20px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border-top: 2px solid rgb(255, 215, 0);
+            font-size: 18px;
+            }
+          .contenedor-2{
+            padding: auto;;
+            text-align: justify;
+            width: 650px;    
+            height: 180px; 
+            background-color: rgba(22, 20, 20, 0.658);        
+            margin: 35px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 5px;
+            }
+
+            .contenedor-3{
+            padding: auto;;
+            text-align: justify;
+            width: 650px;    
+            height: 320px; 
+            background-color: rgba(22, 20, 20, 0.658);        
+            margin: 35px auto;        
+            padding: 0px;            
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 5px;
+            }
+
+            .bot-2 {
+            background-color: rgba(255, 255, 255, 0.034); 
+            border: 2px solid rgb(255, 215, 0);
+            border-radius: 13%;
+            color: rgb(255, 255, 255);
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            margin: auto;
+            cursor: pointer;
+            height: 40px;
+            width: 85px;
+            }
+            .datos {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            width: auto;
+            }  
+            input[type=range] {
+            flex: 1;
+            appearance: none;
+            height: 2px;
+            background: #ccc;
+            outline: none;
+            cursor: pointer;
+            }
+            canvas { max-height: 250px; }
+
+            input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: rgb(255, 215, 0);
+            border: 2px solid  rgb(212, 175, 55);
+            }
+    </style>
+
+</head>
+<body>
+    <div>
+        <a href="./index.html"><button class="bot-2">Atras</button></a>
+    </div>
+    <div class="contenedor">
+        <h1>Primera Ley de la Termodinámica</h1>
+        <p>La primera ley de la termodinámica, también conocida como el principio de conservación de la energía, establece que la energía no puede ser creada ni destruida, solo puede ser transferida o transformada de una forma a otra. En términos simples, esta ley afirma que la cantidad total de energía en un sistema cerrado permanece constante.</p>
+        <p>Matemáticamente, la primera ley de la termodinámica se expresa como:</p>
+        <p><strong>ΔU = Q - W</strong></p>
+        <p>donde:</p>
+        <ul>
+            <li><strong>ΔU</strong> es el cambio en la energía interna del sistema.</li>
+            <li><strong>Q</strong> es el calor agregado al sistema (positivo si se agrega calor, negativo si se pierde calor).</li>
+            <li><strong>W</strong> es el trabajo realizado por el sistema (positivo si el sistema realiza trabajo, negativo si se realiza trabajo sobre el sistema).</li>
+        </ul>
+    </div>
+    <div class="contenedor-2">
+    <h1 text-aling = left> Simulador</h1>
+    
+    <div class="datos">
+    <label class="C" > Calor <strong>Q</strong> 🔥 </label>
+        <input type="range" id="calor" min="-200" max="200" value="100" oninput="upL1()">
+    <span class="slider-var" id="cal-v">100 J</span>    
+    </div>
+    <div class="datos">
+        <label class="T">Trabajo <strong>W</strong> 🛠️ </label>
+        <input type="range" id="trabajo" min="-200" max="200" value="40" oninput="upL1()">
+        <span class="slider-var" id="tra-v">40 J</span>
+    </div>
+    <div class="datos">
+        <label class="U">Energía interna <strong>ΔU</strong> ⚡: </label>
+        <span class="slider-var" id="energia">60 J</span>
+    </div>
+
+    <div class="contenedor-3">
+    <h3>Gráfica — Balance de energía</h3>
+        <canvas id="ley1"></canvas>
+    </div>
+</div>
+</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script>
+        let ley1;
+    function Cal_ley(q, w){
+      const du = q - w;
+      const ctx = document.getElementById('ley1').getContext('2d');
+      if (ley1) ley1.destroy();
+      ley1 = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Q  (Calor)', 'W  (Trabajo)', 'ΔU  (Energía interna)'],
+          datasets: [{
+            label: 'Energía (Joules)',
+            data: [q, w, du],
+            backgroundColor: [
+                        '255, 221, 67',                    
+                        '255, 221, 67',
+                        '255, 221, 67'
+                    ],
+            borderColor: [
+                        'rgb(212, 175, 55)',
+                        'rgb(212, 175, 55)',
+                        'rgb(212, 175, 55)'
+                      ],
+            borderWidth: 2
+          }]
+        },
+           options: {responsive: true, plugins: { legend: { display: false } } }
+         });
+   }
+   
+   function upL1() {
+     const q = parseInt(document.getElementById('calor').value);
+     const w = parseInt(document.getElementById('trabajo').value);
+     const du = q - w;
+     document.getElementById('cal-v').textContent = q + ' J';
+     document.getElementById('tra-v').textContent = w + ' J';
+     document.getElementById('energia').textContent = du + ' J';
+     Cal_ley(q, w);
+   }
+   upL1();
+</script>
+</html>
